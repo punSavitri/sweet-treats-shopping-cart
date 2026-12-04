@@ -26,5 +26,5 @@ This project demonstrates:
 - State Management
 - Responsive UI Design
 
-## Live Demo
+
 
