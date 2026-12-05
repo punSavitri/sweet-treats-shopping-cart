@@ -1,11 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sweet Treats Shopping Cart</title>
-</head>
-<body>
-    
-</body>
+    <!-- linked to custome css -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>🍰 Sweet Treats</h1>
+      <p>Fresh desserts, cakes, and pastries for every occasion</p>
+    </header>
+    <main>
+      <button type="button" id="cart-btn" class="btn">
+        <span id="show-hide-cart">Show</span>Cart
+      </button>
+      <!-- cart container -->
+      <div id="cart-container">
+        <button id="clear-cart-btn">Clear Cart</button>
+        <!-- JavaScript dynamically output -->
+        <div class="products-container"></div>
+        <p>Total Number Of Items:<span id="total-items">0</span></p>
+        <p>Subtotal:<span id="subtotal">£0</span></p>
+        <p>Taxes:<span id="taxes">£0</span></p>
+        <p>Total:<span id="total">£0</span></p>
+      </div>
+      <!-- inject products through JavaScript -->
+      <div id="dessert-card-container"></div>
+    </main>
+    <!-- linked to script.js file -->
+    <script src="js/script.js"></script>
+  </body>
 </html>
