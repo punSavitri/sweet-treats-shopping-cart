@@ -20,7 +20,7 @@ body {
 .hero {
   text-align: center;
   padding: 3rem 1rem;
-  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: #fff;
 }
 .hero h1 {
@@ -29,4 +29,66 @@ body {
 }
 .hero p {
   font-size: 1.1rem;
+}
+.btn {
+  background: black;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+.btn:hover {
+  background: gray;
+}
+#cart-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.add-to-cart-btn {
+  margin: 30px auto 10px;
+}
+#cart-container {
+  display: none;
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  background-color: var(--background);
+  width: 320px;
+  border: 5px double gray;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 00.15);
+  padding: 1rem;
+}
+#dessert-card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.dessert-card {
+  background-color: var(--background);
+  padding: 1rem;
+  text-align: center;
+  border-radius: 15px;
+  margin: 20px 10px;
+}
+.dessert-price {
+  font-size: 1.2rem;
+}
+.product {
+  margin: 25px 0;
+}
+.product-count {
+  display: inline-block;
+  margin-right: 10px;
+}
+.product-category {
+  margin: 10px 0;
 }
