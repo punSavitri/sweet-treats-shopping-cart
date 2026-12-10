@@ -52,14 +52,33 @@ class ShoppingCart {
   }
   addItem(id, products) {
     let product = products.find((item) => item.id === id);
-    const {name, price} = product;
+    const { name, price } = product;
     this.items.push(product);
     const totalCountPerProduct = {};
     this.items.forEach((dessert) => {
-       totalCountPerProduct[dessert.id] = (totalCountPerProduct[dessert.id] || 0) + 1;
-    })
+      totalCountPerProduct[dessert.id] =
+        (totalCountPerProduct[dessert.id] || 0) + 1;
+    });
     const currentProductCount = totalCountPerProduct[product.id];
-    const currentProductCountSpan = document.getElementById(`product-count-for-id${product.id}`);
-    
+    const currentProductCountSpan = document.getElementById(
+      `product-count-for-id${product.id}`,
+    );
+    //condition if the product is already in the cart or not
+    currentProductCount > 1
+      ? (currentProductCountSpan.textContent = `${currentProductCount}x`)
+      : (productContainer.innerHTML += `<div class="product" id="dessert${id}">
+      <p><span class="product-count" id="dessert${id}"></span>${name}</p>
+      <p>£${price}</p>      
+      </div>`);
   }
 }
+//create new instance of ShoppingCart class and assign to variable
+const cart = new ShoppingCart();
+const addToCartBtns = document.getElementsByClassName("add-to-cart-btn");
+
+//Use the spread operator on the addToCartBtns variable to convert it into an array. Then, use the forEach method to iterate through the array.
+[...addToCartBtns].forEach((btn) => {
+  btn.addEventListener("click", (event) => {
+    cart.addItem(Number(event.target.id), products);
+  })
+})
