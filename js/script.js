@@ -50,6 +50,7 @@ class ShoppingCart {
     this.total = total;
     this.taxRate = taxRate;
   }
+  //the method is use to add item in the cart
   addItem(id, products) {
     let product = products.find((item) => item.id === id);
     const { name, price } = product;
@@ -71,6 +72,10 @@ class ShoppingCart {
       <p>£${price}</p>      
       </div>`);
   }
+  //the method returns total number of items in the cart
+  getCounts() {
+    return this.items.length;
+  }
 }
 //create new instance of ShoppingCart class and assign to variable
 const cart = new ShoppingCart();
@@ -80,5 +85,6 @@ const addToCartBtns = document.getElementsByClassName("add-to-cart-btn");
 [...addToCartBtns].forEach((btn) => {
   btn.addEventListener("click", (event) => {
     cart.addItem(Number(event.target.id), products);
+    totalNumberOfItems.textContent = cart.getCounts();
   })
 })
