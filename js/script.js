@@ -9,6 +9,7 @@ const cartSubTotal = document.getElementById("subTotal");
 const cartTaxes = document.getElementById("taxes");
 const cartTotal = document.getElementById("total");
 const showHideCartSpan = document.getElementById("show-hide-cart");
+let isCartShowing = false;
 
 //define Dessert class
 class Dessert {
@@ -86,5 +87,11 @@ const addToCartBtns = document.getElementsByClassName("add-to-cart-btn");
   btn.addEventListener("click", (event) => {
     cart.addItem(Number(event.target.id), products);
     totalNumberOfItems.textContent = cart.getCounts();
-  })
-})
+  });
+});
+//added click event to update the status of cart container on the page 
+cartBtn.addEventListener("click", () => {
+  isCartShowing = !isCartShowing;
+  showHideCartSpan.textContent = isCartShowing ? "Hide" : "Show";
+  cartContainer.style.display = isCartShowing ? "block" : "none";
+});
