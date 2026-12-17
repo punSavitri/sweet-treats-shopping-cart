@@ -5,7 +5,7 @@ const dessertCards = document.getElementById("dessert-card-container");
 const cartBtn = document.getElementById("cart-btn");
 const clearCartBtn = document.getElementById("clear-cart-btn");
 const totalNumberOfItems = document.getElementById("total-items");
-const cartSubTotal = document.getElementById("subTotal");
+const cartSubTotal = document.getElementById("subtotal");
 const cartTaxes = document.getElementById("taxes");
 const cartTotal = document.getElementById("total");
 const showHideCartSpan = document.getElementById("show-hide-cart");
@@ -48,8 +48,8 @@ products.forEach(({ name, id, price, category }) => {
 class ShoppingCart {
   constructor(items, total, taxRate) {
     this.items = [];
-    this.total = total;
-    this.taxRate = taxRate;
+    this.total = 0;
+    this.taxRate = 8.25;
   }
   //the method is use to add item in the cart
   addItem(id, products) {
@@ -87,8 +87,12 @@ class ShoppingCart {
   //the method return total price of the cart when user adds an item, use reduce() method
   calculateTotal() {
     const subTotal = this.items.reduce((total, item) => total + item.price, 0);
+    console.log("Sub total:", subTotal);
     const tax = this.calculateTaxes(subTotal);
+    console.log("Tax:", tax);
+
     this.total = subTotal + tax;
+    console.log("Total :", this.total);
     // update the HTML content of cart container, subTotal, taxes, total
     cartSubTotal.textContent = `£${subTotal.toFixed(2)}`;
     cartTaxes.textContent = `£${tax.toFixed(2)}`;
@@ -100,11 +104,12 @@ class ShoppingCart {
 const cart = new ShoppingCart();
 const addToCartBtns = document.getElementsByClassName("add-to-cart-btn");
 
-//Use the spread operator on the addToCartBtns variable to convert it into an array. Then, use the forEach method to iterate through the array.
+//Use the spread operator(...) on the addToCartBtns variable to convert it into an array. Then, use the forEach method to iterate through the array.
 [...addToCartBtns].forEach((btn) => {
   btn.addEventListener("click", (event) => {
     cart.addItem(Number(event.target.id), products);
     totalNumberOfItems.textContent = cart.getCounts();
+    cart.calculateTotal();
   });
 });
 //added click event to update the status of cart container on the page
