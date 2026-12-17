@@ -78,6 +78,11 @@ class ShoppingCart {
   getCounts() {
     return this.items.length;
   }
+
+  //the method return total price of the cart when user adds an item, use reduce() method
+  calculateTotal() {
+    const subTotal = this.items.reduce((total, item) => total + item.price, 0);
+  }
 }
 //create new instance of ShoppingCart class and assign to variable
 const cart = new ShoppingCart();
