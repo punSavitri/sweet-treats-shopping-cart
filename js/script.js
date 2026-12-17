@@ -80,13 +80,20 @@ class ShoppingCart {
   }
 
   //this method return value of the taxRate
-  calcuateTaxes(amount) {
+  calculateTaxes(amount) {
     return parseFloat(((this.taxRate / 100) * amount).toFixed(2));
   }
 
   //the method return total price of the cart when user adds an item, use reduce() method
   calculateTotal() {
     const subTotal = this.items.reduce((total, item) => total + item.price, 0);
+    const tax = this.calculateTaxes(subTotal);
+    this.total = subTotal + tax;
+    // update the HTML content of cart container, subTotal, taxes, total
+    cartSubTotal.textContent = `£${subTotal.toFixed(2)}`;
+    cartTaxes.textContent = `£${tax.toFixed(2)}`;
+    cartTotal.textContent = `£${this.total.toFixed(2)}`;
+    return this.total;
   }
 }
 //create new instance of ShoppingCart class and assign to variable
