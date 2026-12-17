@@ -1,6 +1,6 @@
 //get the DOM elements and assign to variables
 const cartContainer = document.getElementById("cart-container");
-const productContainer = document.getElementById("products-container");
+const productsContainer = document.getElementById("products-container");
 const dessertCards = document.getElementById("dessert-card-container");
 const cartBtn = document.getElementById("cart-btn");
 const clearCartBtn = document.getElementById("clear-cart-btn");
@@ -55,6 +55,7 @@ class ShoppingCart {
   addItem(id, products) {
     let product = products.find((item) => item.id === id);
     const { name, price } = product;
+    //push the product into cart's items array
     this.items.push(product);
     const totalCountPerProduct = {};
     this.items.forEach((dessert) => {
@@ -68,8 +69,8 @@ class ShoppingCart {
     //condition if the product is already in the cart or not
     currentProductCount > 1
       ? (currentProductCountSpan.textContent = `${currentProductCount}x`)
-      : (productContainer.innerHTML += `<div class="product" id="dessert${id}">
-      <p><span class="product-count" id="dessert${id}"></span>${name}</p>
+      : (productsContainer.innerHTML += `<div class="product" id="dessert${id}">
+      <p><span class="product-count" id="product-count-for-id${id}"></span>${name}</p>
       <p>£${price}</p>      
       </div>`);
   }
@@ -89,7 +90,7 @@ const addToCartBtns = document.getElementsByClassName("add-to-cart-btn");
     totalNumberOfItems.textContent = cart.getCounts();
   });
 });
-//added click event to update the status of cart container on the page 
+//added click event to update the status of cart container on the page
 cartBtn.addEventListener("click", () => {
   isCartShowing = !isCartShowing;
   showHideCartSpan.textContent = isCartShowing ? "Hide" : "Show";
