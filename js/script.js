@@ -79,6 +79,11 @@ class ShoppingCart {
     return this.items.length;
   }
 
+  //this method return value of the taxRate
+  calcuateTaxes(amount) {
+    return parseFloat(((this.taxRate / 100) * amount).toFixed(2));
+  }
+
   //the method return total price of the cart when user adds an item, use reduce() method
   calculateTotal() {
     const subTotal = this.items.reduce((total, item) => total + item.price, 0);
