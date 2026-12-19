@@ -79,6 +79,39 @@ class ShoppingCart {
     return this.items.length;
   }
 
+  //this method allows user to clear the cart item
+  clearCart() {
+    const cartMessage = document.getElementById("cart-message");
+    //condition to check if the shopping cart is empty or not
+    if (!this.items.length) {
+      cartMessage.textContent = "Your cart is already empty!";
+      cartMessage.className = "cart-message error";
+      return;
+    }
+    //ask user's confirmation
+    const isCartCleared = confirm(
+      "Are you sure you want to clear all items from your shopping cart?",
+    );
+
+    //cleared
+    if (!isCartCleared) return;
+
+    //clear shopping cart data
+    this.items = [];
+    this.total = 0;
+
+    //update cart UI
+    productsContainer.innerHTML = "";
+    totalNumberOfItems.textContent = 0;
+    cartSubTotal.textContent = "£0.00";
+    cartTaxes.textContent = "£0.00";
+    cartTotal.textContent = "£0.00";
+
+    //display message
+    cartMessage.textContent = "Your cart is already empty!";
+    cartMessage.className = "cart-message success";
+  }
+
   //this method return value of the taxRate
   calculateTaxes(amount) {
     return parseFloat(((this.taxRate / 100) * amount).toFixed(2));
@@ -88,15 +121,18 @@ class ShoppingCart {
   calculateTotal() {
     const subTotal = this.items.reduce((total, item) => total + item.price, 0);
     console.log("Sub total:", subTotal);
+
     const tax = this.calculateTaxes(subTotal);
     console.log("Tax:", tax);
 
     this.total = subTotal + tax;
     console.log("Total :", this.total);
+
     // update the HTML content of cart container, subTotal, taxes, total
     cartSubTotal.textContent = `£${subTotal.toFixed(2)}`;
     cartTaxes.textContent = `£${tax.toFixed(2)}`;
     cartTotal.textContent = `£${this.total.toFixed(2)}`;
+
     return this.total;
   }
 }
@@ -118,3 +154,5 @@ cartBtn.addEventListener("click", () => {
   showHideCartSpan.textContent = isCartShowing ? "Hide" : "Show";
   cartContainer.style.display = isCartShowing ? "block" : "none";
 });
+//attach a click event to the cart clear cart button and bind the cart instance
+clearCartBtn.addEventListener("click", cart.clearCart.bind(cart));
